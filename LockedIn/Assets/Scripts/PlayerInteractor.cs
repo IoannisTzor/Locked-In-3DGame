@@ -18,6 +18,10 @@ public class PlayerInteractor : MonoBehaviour
     public Camera PlayerCamera => playerCamera;
     public bool IsBusy { get; private set; }
 
+    // True on the frame the player started or stopped being busy.
+    // Used so one key press (E or Esc) can't trigger two things at once.
+    public bool BusyChangedThisFrame => Time.frameCount == busyChangedFrame;
+
     private FirstPersonController controller;
     private int busyChangedFrame = -1;
 
@@ -32,7 +36,7 @@ public class PlayerInteractor : MonoBehaviour
     {
         // Skip while inspecting, and on the exact frame busy state changed
         // so one E press doesn't both close and reopen an item.
-        if (IsBusy || Time.frameCount == busyChangedFrame)
+        if (IsBusy || BusyChangedThisFrame)
         {
             SetPrompt(null);
             return;
